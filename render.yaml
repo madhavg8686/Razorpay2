@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: razorpay-risk-desk
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 5000

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Desk | AI Risk Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#17221f; --muted:#71807a; --line:#dbe4df; --paper:#f4f7f3; --panel:#fff; --mint:#c9f5d9; --green:#16724b; --amber:#ae7214; --red:#b94339; --shadow:0 18px 50px rgba(21,45,35,.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:radial-gradient(circle at 90% 0%, #d9eee1 0, transparent 28%), var(--paper); font-family:Manrope, sans-serif; }
+    button, input, select { font:inherit; }
+    .shell { max-width:1440px; margin:auto; padding:28px 32px 48px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:38px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:-.04em; font-size:20px; }
+    .mark { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:var(--ink); color:var(--mint); font-size:16px; }
+    .top-actions { display:flex; align-items:center; gap:16px; color:var(--muted); font-size:12px; }
+    .live { display:inline-flex; align-items:center; gap:8px; color:var(--green); font-weight:700; }
+    .live i { width:8px; height:8px; border-radius:50%; background:#3fc97e; box-shadow:0 0 0 5px rgba(63,201,126,.15); }
+    .mono { font:500 12px 'DM Mono', monospace; letter-spacing:-.02em; }
+    .intro { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:24px; }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.12em; font-size:11px; font-weight:800; margin-bottom:10px; }
+    h1 { font-size:clamp(30px,4vw,52px); line-height:1.03; letter-spacing:-.07em; margin:0; max-width:680px; }
+    .intro p { color:var(--muted); margin:12px 0 0; max-width:550px; line-height:1.6; font-size:14px; }
+    .updated { color:var(--muted); text-align:right; font-size:12px; line-height:1.7; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr); gap:18px; }
+    .panel { background:rgba(255,255,255,.85); border:1px solid rgba(219,228,223,.9); border-radius:16px; box-shadow:var(--shadow); }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; padding:20px 22px 14px; border-bottom:1px solid var(--line); }
+    .panel-title { font-size:14px; font-weight:800; letter-spacing:-.02em; }
+    .panel-sub { color:var(--muted); font-size:11px; }
+    .decision { min-height:460px; padding:24px; }
+    .decision-layout { display:grid; grid-template-columns:1fr 220px; gap:30px; align-items:center; padding:34px 10px 28px; }
+    .score { position:relative; display:grid; place-items:center; width:200px; height:200px; margin:auto; border-radius:50%; background:conic-gradient(var(--green) var(--score, 0%), #e8efeb 0); }
+    .score:after { content:''; position:absolute; inset:13px; border-radius:50%; background:white; }
+    .score-content { position:relative; z-index:1; text-align:center; }
+    .score-value { display:block; font-size:42px; font-weight:800; letter-spacing:-.08em; }
+    .score-label { color:var(--muted); text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:800; }
+    .decision-copy h2 { margin:0 0 8px; font-size:26px; letter-spacing:-.06em; }
+    .decision-copy p { color:var(--muted); font-size:13px; line-height:1.6; margin:0 0 20px; }
+    .decision-tag { display:inline-flex; padding:7px 10px; border-radius:8px; background:var(--mint); color:var(--green); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .form-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    label { display:block; color:var(--muted); font-size:11px; font-weight:700; margin-bottom:7px; }
+    input, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; outline:0; background:#fbfdfb; color:var(--ink); font-size:13px; }
+    input:focus, select:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(22,114,75,.1); }
+    .form-actions { display:flex; align-items:center; gap:16px; margin-top:18px; }
+    .primary { border:0; border-radius:9px; padding:12px 18px; cursor:pointer; background:var(--ink); color:white; font-size:12px; font-weight:800; transition:transform .2s, background .2s; }
+    .primary:hover { transform:translateY(-1px); background:var(--green); }
+    .primary:disabled { opacity:.55; cursor:wait; transform:none; }
+    .threshold { flex:1; display:flex; align-items:center; gap:10px; color:var(--muted); font-size:11px; }
+    .threshold input { padding:0; accent-color:var(--green); }
+    .side { display:flex; flex-direction:column; gap:18px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); overflow:hidden; border-radius:16px; }
+    .stat { background:var(--panel); padding:20px; min-height:105px; }
+    .stat b { display:block; font-size:26px; letter-spacing:-.07em; margin:9px 0 2px; }
+    .stat span { color:var(--muted); font-size:11px; }
+    .telemetry { padding:20px; }
+    .telemetry-row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); font-size:12px; }
+    .telemetry-row:last-child { border:0; }
+    .telemetry-row span { color:var(--muted); }
+    .ok { color:var(--green); font-weight:800; }
+    .events { grid-column:1 / -1; overflow:hidden; }
+    .events table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:14px 20px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
+    td { color:#33413b; }
+    .pill { display:inline-flex; padding:5px 8px; border-radius:7px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    .pill.safe { color:var(--green); background:#e2f7e9; } .pill.risk { color:var(--red); background:#fae6e3; }
+    .empty { color:var(--muted); text-align:center; padding:28px; }
+    .toast { position:fixed; right:24px; bottom:24px; padding:13px 16px; border-radius:10px; color:white; background:var(--ink); transform:translateY(20px); opacity:0; pointer-events:none; transition:.25s; font-size:12px; }
+    .toast.show { transform:none; opacity:1; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } .decision-layout { grid-template-columns:1fr; } .score { width:170px; height:170px; } .form-grid { grid-template-columns:1fr 1fr; } .intro { align-items:start; flex-direction:column; } .updated { text-align:left; } }
+    @media (max-width:560px) { .shell { padding:20px 16px 36px; } .topbar { margin-bottom:28px; } .top-actions { display:none; } .form-grid { grid-template-columns:1fr; } .decision { padding:16px; } .decision-layout { padding:22px 0; } th, td { padding:12px 10px; } th:nth-child(3), td:nth-child(3) { display:none; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark">+</span> risk desk</div>
+      <div class="top-actions"><span class="live"><i></i> LIVE MONITORING</span><span class="mono" id="healthText">connecting...</span></div>
+    </header>
+
+    <section class="intro">
+      <div><div class="eyebrow">Transaction intelligence / 01</div><h1>Decide quickly.<br>Investigate clearly.</h1><p>A focused control surface for real-time payment risk. Score a transaction, watch the decision stream, and keep the model accountable.</p></div>
+      <div class="updated">MODEL <strong>random_forest</strong><br><span id="lastUpdated">waiting for telemetry</span></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel decision">
+        <div class="panel-head"><div><div class="panel-title">Transaction decision</div><div class="panel-sub">Synchronous model scoring</div></div><span class="mono" id="requestLatency">-- ms</span></div>
+        <div class="decision-layout">
+          <div class="score" id="scoreRing" style="--score:0%"><div class="score-content"><span class="score-value" id="scoreValue">--</span><span class="score-label">fraud probability</span></div></div>
+          <div class="decision-copy"><span class="decision-tag" id="decisionTag">Awaiting input</span><h2 id="decisionTitle">Ready to score</h2><p id="decisionDescription">Enter a transaction profile below. The model returns a probability and decision threshold in one request.</p><div class="mono" id="decisionMeta">threshold 0.50</div></div>
+        </div>
+        <form id="predictionForm">
+          <div class="form-grid">
+            <div><label for="txnId">Transaction ID</label><input id="txnId" placeholder="txn_live_001"></div>
+            <div><label for="amount">Amount</label><input id="amount" type="number" min="0" value="5000" required></div>
+            <div><label for="merchantId">Merchant ID</label><input id="merchantId" type="number" value="42" required></div>
+            <div><label for="customerId">Customer ID</label><input id="customerId" type="number" value="1001" required></div>
+            <div><label for="category">Merchant category</label><select id="category"><option>online_retail</option><option>grocery</option><option>restaurant</option><option>travel</option><option>entertainment</option><option>other</option></select></div>
+            <div><label for="hour">Hour of day</label><input id="hour" type="number" min="0" max="23" value="14"></div>
+            <div><label for="international">International</label><select id="international"><option value="0">Domestic</option><option value="1">International</option></select></div>
+          </div>
+          <div class="form-actions"><button class="primary" id="scoreButton" type="submit">Score transaction</button><label class="threshold">Threshold <input id="threshold" type="range" min="0.1" max="0.9" step="0.05" value="0.5"><span class="mono" id="thresholdValue">0.50</span></label></div>
+        </form>
+      </article>
+
+      <aside class="side">
+        <div class="stats"><div class="stat"><span>Events scored</span><b id="totalStat">0</b><span>current session</span></div><div class="stat"><span>Flagged</span><b id="fraudStat">0</b><span id="rateStat">0.0% of events</span></div><div class="stat"><span>Average score</span><b id="avgStat">0%</b><span>rolling session</span></div><div class="stat"><span>p50 response</span><b id="latencyStat">--</b><span>local API latency</span></div></div>
+        <div class="panel telemetry"><div class="panel-title">System telemetry</div><div class="telemetry-row"><span>Model artifact</span><strong class="ok" id="modelState">checking</strong></div><div class="telemetry-row"><span>Feature scaler</span><strong class="ok" id="scalerState">checking</strong></div><div class="telemetry-row"><span>Feature vector</span><strong id="featureState">--</strong></div><div class="telemetry-row"><span>Stream refresh</span><strong class="mono">1 sec</strong></div></div>
+      </aside>
+
+      <section class="panel events"><div class="panel-head"><div><div class="panel-title">Decision stream</div><div class="panel-sub">Newest events appear first</div></div><span class="mono" id="eventCount">0 events</span></div><div style="overflow:auto"><table><thead><tr><th>Transaction</th><th>Probability</th><th>Decision</th><th>Confidence</th><th>Latency</th><th>Time</th></tr></thead><tbody id="eventsBody"><tr><td class="empty" colspan="6">No transactions scored in this session.</td></tr></tbody></table></div></section>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    const $ = id => document.getElementById(id);
+    const threshold = $('threshold');
+    threshold.addEventListener('input', () => $('thresholdValue').textContent = Number(threshold.value).toFixed(2));
+    $('predictionForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = $('scoreButton'); button.disabled = true; button.textContent = 'Scoring...';
+      const started = performance.now();
+      const payload = { transaction_id: $('txnId').value || `txn_${Date.now()}`, amount: Number($('amount').value), merchant_id: Number($('merchantId').value), customer_id: Number($('customerId').value), merchant_category: $('category').value, hour_of_day: Number($('hour').value), is_international: Number($('international').value) };
+      try {
+        const response = await fetch(`/api/predict?threshold=${threshold.value}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Prediction failed');
+        renderDecision(result, performance.now() - started); await refresh();
+      } catch (error) { showToast(error.message); } finally { button.disabled = false; button.textContent = 'Score transaction'; }
+    });
+    function renderDecision(result, clientLatency) {
+      const probability = result.fraud_probability * 100; const risk = result.is_fraud;
+      $('scoreValue').textContent = `${probability.toFixed(1)}%`; $('scoreRing').style.setProperty('--score', `${probability}%`); $('scoreRing').style.background = `conic-gradient(${risk ? 'var(--red)' : 'var(--green)'} ${probability}%, #e8efeb 0)`;
+      $('decisionTag').textContent = risk ? 'Review required' : 'Approved signal'; $('decisionTag').style.background = risk ? '#fae6e3' : 'var(--mint)'; $('decisionTag').style.color = risk ? 'var(--red)' : 'var(--green)'; $('decisionTitle').textContent = risk ? 'Elevated risk detected' : 'Low risk transaction'; $('decisionDescription').textContent = risk ? 'This event crossed the configured decision threshold and should enter the review queue.' : 'This event remains below the configured threshold for manual review.'; $('decisionMeta').textContent = `threshold ${Number(result.threshold).toFixed(2)} · confidence ${(result.confidence * 100).toFixed(1)}%`;
+      $('requestLatency').textContent = `${Number(result.latency_ms || clientLatency).toFixed(1)} ms`;
+    }
+    async function refresh() {
+      try {
+        const [health, stats, history] = await Promise.all([fetch('/api/health').then(r=>r.json()), fetch('/api/history/stats').then(r=>r.json()), fetch('/api/history?limit=20').then(r=>r.json())]);
+        $('healthText').textContent = health.status === 'ok' ? 'api healthy' : 'api degraded'; $('modelState').textContent = health.model_loaded ? 'ready' : 'offline'; $('scalerState').textContent = health.scaler_loaded ? 'ready' : 'offline'; $('featureState').textContent = `${health.features_count} features`; $('totalStat').textContent = stats.total; $('fraudStat').textContent = stats.fraud_detected; $('rateStat').textContent = `${(stats.fraud_rate * 100).toFixed(1)}% of events`; $('avgStat').textContent = `${(stats.avg_probability * 100).toFixed(1)}%`; $('latencyStat').textContent = stats.avg_latency_ms ? `${stats.avg_latency_ms.toFixed(1)} ms` : '--'; $('lastUpdated').textContent = `telemetry refreshed ${new Date().toLocaleTimeString()}`; $('eventCount').textContent = `${history.count} events`; renderHistory(history.predictions || []);
+      } catch { $('healthText').textContent = 'api unavailable'; }
+    }
+    function renderHistory(events) { $('eventsBody').innerHTML = events.length ? events.slice().reverse().map(event => `<tr><td class="mono">${escapeHtml(event.transaction_id)}</td><td><strong>${(event.fraud_probability * 100).toFixed(1)}%</strong></td><td><span class="pill ${event.is_fraud ? 'risk' : 'safe'}">${event.is_fraud ? 'review' : 'pass'}</span></td><td>${(event.confidence * 100).toFixed(1)}%</td><td class="mono">${event.latency_ms ? `${event.latency_ms.toFixed(1)} ms` : '--'}</td><td class="mono">${new Date(event.timestamp).toLocaleTimeString()}</td></tr>`).join('') : '<tr><td class="empty" colspan="6">No transactions scored in this session.</td></tr>'; }
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char])); }
+    function showToast(message) { const toast = $('toast'); toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2800); }
+    refresh();
+    const stream = new EventSource('/api/events');
+    stream.addEventListener('ready', () => { $('healthText').textContent = 'stream connected'; });
+    stream.addEventListener('prediction', () => refresh());
+    stream.onerror = () => { $('healthText').textContent = 'stream reconnecting'; };
+    setInterval(refresh, 10000);
+  </script>
+</body>
+</html>

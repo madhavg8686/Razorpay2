@@ -1,0 +1,88 @@
+# Fraud Detection Model Configuration
+
+data:
+  # Data paths
+  raw_data_path: "data/raw/transactions.csv"
+  processed_data_path: "data/processed/features.csv"
+  
+  # Data generation (for demo)
+  generate_sample_data: true
+  n_samples: 10000
+  fraud_rate: 0.05  # 5% fraud rate
+  
+  # Train/test split
+  test_size: 0.2
+  random_state: 42
+
+features:
+  # Transaction features
+  use_amount_features: true
+  use_temporal_features: true
+  use_geographic_features: true
+  use_merchant_features: true
+  use_customer_features: true
+  
+  # Feature scaling
+  scale_features: true
+  scaling_method: "standard"  # standard or minmax
+  
+  # Missing value strategy
+  missing_strategy: "median"  # median or mean
+
+model:
+  # Model selection
+  model_type: "random_forest"  # Options: logistic_regression, random_forest, xgboost
+  
+  # Random Forest hyperparameters
+  n_estimators: 100
+  max_depth: 15
+  min_samples_split: 20
+  min_samples_leaf: 10
+  random_state: 42
+  n_jobs: -1
+  
+  # XGBoost hyperparameters (if model_type: xgboost)
+  xgb_max_depth: 7
+  xgb_learning_rate: 0.1
+  xgb_n_estimators: 100
+  xgb_subsample: 0.8
+  
+  # Class weights (handle imbalance)
+  use_class_weights: true
+  class_weight_strategy: "balanced"  # balanced or custom
+
+evaluation:
+  # Evaluation metrics
+  metrics:
+    - precision
+    - recall
+    - f1
+    - roc_auc
+    - confusion_matrix
+  
+  # Decision threshold (default 0.5)
+  decision_threshold: 0.5
+  
+  # Cost analysis
+  false_positive_cost: 2.0  # Cost of blocking legitimate transaction
+  false_negative_cost: 50.0  # Cost of missed fraud
+  
+  # Cross-validation
+  cv_folds: 5
+  
+  # Feature importance analysis
+  show_feature_importance: true
+  n_important_features: 15
+
+output:
+  # Model saving
+  model_output_path: "models/fraud_detector.pkl"
+  scaler_output_path: "models/scaler.pkl"
+  
+  # Results
+  results_path: "results/evaluation_report.json"
+  plots_path: "results/plots/"
+  
+  # Logging
+  log_file: "logs/fraud_detection.log"
+  log_level: "INFO"
