@@ -1,5 +1,7 @@
 # Fraud Detection System - Complete Project Index
 
+> **Note:** the scores and outputs in this file are made-up examples of the format, not measured results. See [README.md](README.md#results) for real results.
+
 ## 📋 Project Overview
 
 **AI Risk Manager - Fraud Detection System** for Razorpay Track 02

@@ -1,5 +1,7 @@
 # Example: Using the Fraud Detection System
 
+> **Note:** the scores and outputs in this file are made-up examples of the format, not measured results. See [README.md](README.md#results) for real results.
+
 This file shows common usage patterns.
 
 ## Example 1: Full Pipeline (Training + Evaluation)
@@ -156,15 +158,12 @@ Output:
 ```
                          feature  importance
 0              amount_vs_merchant_mean    0.1823
-1               customer_fraud_rate    0.1456
 2                  is_international    0.1234
-3             merchant_fraud_risk    0.1123
 4                     is_high_amount    0.0934
 5              customer_transaction_count    0.0823
 6                  customer_velocity    0.0756
 7                    is_night    0.0645
 8                    amount_log    0.0534
-9          customer_is_high_risk    0.0412
 ```
 
 ---
@@ -338,7 +337,6 @@ curl -X POST http://localhost:5000/predict \
     "amount": 50000,
     "is_international": 1,
     "is_high_amount": 1,
-    "customer_fraud_rate": 0.1,
     ...
   }'
 

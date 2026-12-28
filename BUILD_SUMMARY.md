@@ -1,5 +1,7 @@
 # 🎨 Fraud Detection System - Complete Build Summary
 
+> **Note:** the scores and outputs in this file are made-up examples of the format, not measured results. See [README.md](README.md#results) for real results.
+
 ## What You Have Now
 
 ### ✅ ML Model (Completed)
@@ -139,9 +141,7 @@ python app.py
 ├─────────────────────────────────┤
 │                                 │
 │  amount_vs_merchant_mean ████   │
-│  customer_fraud_rate     ███    │
 │  is_international        ███    │
-│  merchant_fraud_risk     ██     │
 │  is_high_amount          ██     │
 │  ...                     ...    │
 │                                 │

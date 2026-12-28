@@ -89,14 +89,11 @@ Engineer features from raw transaction data.
 - `international_high_amount` - International + high amount combination
 
 **Merchant Features:**
-- `merchant_fraud_risk` - Historical fraud rate
 - `merchant_transaction_volume` - Transaction frequency
 
 **Customer Features:**
-- `customer_fraud_rate` - Historical fraud rate
 - `customer_transaction_count` - Account activity
 - `customer_avg_amount` - Average spending
-- `customer_is_high_risk` - Risk flag (fraud_rate > 5%)
 - `customer_velocity` - Log-transformed transaction count
 - `customer_age_years` - Normalized customer age
 
