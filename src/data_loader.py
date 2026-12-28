@@ -57,10 +57,13 @@ class DataLoader:
         n_samples = self.config.get('data.n_samples', 10000)
         fraud_rate = self.config.get('data.fraud_rate', 0.05)
         
+        # Fixed end date and random times of day, so results do not depend on when this runs
+        end_date = datetime(2026, 9, 1)
+        
         # Generate base data
         data = {
             'transaction_id': range(n_samples),
-            'timestamp': [datetime.now() - timedelta(days=np.random.randint(0, 365)) 
+            'timestamp': [end_date - timedelta(days=int(np.random.randint(0, 365)), seconds=int(np.random.randint(0, 86400))) 
                          for _ in range(n_samples)],
             'amount': np.random.exponential(scale=5000, size=n_samples),
             'merchant_id': np.random.randint(1, 500, n_samples),
