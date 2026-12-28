@@ -1,5 +1,7 @@
 # Implementation Notes - Fraud Detection System
 
+> **Note:** the scores and outputs in this file are made-up examples of the format, not measured results. See [README.md](README.md#results) for real results.
+
 ## Design Decisions & Rationale
 
 ### 1. Feature Engineering Strategy
@@ -25,15 +27,12 @@
 **Domain Insight:** International transactions are inherently riskier, especially when combined with high amounts.
 
 #### Merchant Features
-- **merchant_fraud_risk**: Historical fraud rate for this merchant
 - **merchant_transaction_volume**: Activity level
 
 **Domain Insight:** Some merchant categories (online retail) have higher fraud rates. High-volume merchants may attract more fraud.
 
 #### Customer Features
-- **customer_fraud_rate**: Historical customer risk
 - **customer_velocity**: Number of recent transactions
-- **customer_is_high_risk**: Risk flag
 
 **Domain Insight:** Customers with fraud history are higher risk. Sudden velocity increase can indicate account takeover.
 

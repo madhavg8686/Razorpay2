@@ -1,5 +1,7 @@
 # Fraud Detection System - Setup Guide
 
+> **Note:** the scores and outputs in this file are made-up examples of the format, not measured results. See [README.md](README.md#results) for real results.
+
 ## Quick Start
 
 ### 1. Install Dependencies
@@ -156,14 +158,11 @@ The system engineers 30+ features:
 - `international_high_amount` - International + high amount
 
 **Merchant Features:**
-- `merchant_fraud_risk` - Historical fraud rate
 - `merchant_transaction_volume` - Transaction frequency
 
 **Customer Features:**
-- `customer_fraud_rate` - Historical fraud rate
 - `customer_transaction_count` - Account activity
 - `customer_avg_amount` - Average spending
-- `customer_is_high_risk` - Risk flag
 - `customer_velocity` - Recent activity
 
 ## Performance Benchmarks

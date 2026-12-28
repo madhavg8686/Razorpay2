@@ -67,29 +67,34 @@ For AWS, run the same image on ECS Fargate behind an Application Load Balancer. 
 - **F1-Score**: Balanced performance measure
 - **False Positive Cost**: Dollar impact of blocking good transactions
 
-## Example Outputs
+## Results
 
-Model performance on held-out test set:
-- Precision: 0.92 (8% false positives)
-- Recall: 0.85 (85% fraud caught)
-- F1-Score: 0.88
-- AUC-ROC: 0.94
+Measured on the held-out 20% of the synthetic data (`python main.py`, random forest, threshold 0.5):
+
+| Metric | Result |
+|---|---|
+| Precision | 0.12 |
+| Recall | 0.20 |
+| F1-score | 0.15 |
+| ROC AUC | 0.57 |
+
+This is only slightly better than guessing. Much of the synthetic fraud is assigned at random, so there is little pattern to learn. The project shows the pipeline, not a usable fraud model.
+
+An earlier version scored far higher because three features were calculated from `is_fraud`, the label being predicted. Those features have been removed.
 
 ## Features
 
 **Transaction Features:**
 - Amount, merchant category, transaction time
-- Geographic distance from previous transaction
-- Device fingerprinting
+- International flag
+- Device type
 
 **Merchant Features:**
-- Average transaction value
-- Transaction frequency
-- Merchant category risk profile
+- Number of transactions
 
 **Customer Features:**
-- Historical fraud rate
-- Days since account creation
+- Age
+- Average transaction amount
 - Transaction velocity
 
 ## Defense-Only Guarantee

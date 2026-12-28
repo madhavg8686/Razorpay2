@@ -96,22 +96,11 @@ class FeatureEngineer:
         """Engineer merchant-based features."""
         features = []
         
-        merchant_stats = df.groupby('merchant_id').agg({
-            'is_fraud': ['sum', 'mean', 'count'],
-            'amount': ['mean', 'std'],
-        }).fillna(0)
+        # Never build features from is_fraud: it is the label the model has to predict.
+        merchant_counts = df.groupby('merchant_id')['merchant_id'].transform('count')
+        df['merchant_transaction_volume'] = np.log1p(merchant_counts)
         
-        merchant_stats.columns = ['fraud_count', 'fraud_rate', 'transaction_count', 'avg_amount', 'std_amount']
-        merchant_stats = merchant_stats.reset_index()
-        
-        df = df.merge(merchant_stats[['merchant_id', 'fraud_rate', 'transaction_count']], 
-                     on='merchant_id', how='left')
-        
-        df['merchant_fraud_risk'] = df['fraud_rate'].fillna(0)
-        df['merchant_transaction_volume'] = np.log1p(df['transaction_count'].fillna(0))
-        df = df.drop(columns=['fraud_rate', 'transaction_count'], errors='ignore')
-        
-        features.extend(['merchant_fraud_risk', 'merchant_transaction_volume'])
+        features.append('merchant_transaction_volume')
         self.feature_names.extend(features)
         return df
     
@@ -120,16 +109,14 @@ class FeatureEngineer:
         features = []
         
         # Use transform to avoid merge issues
-        df['customer_fraud_rate'] = df.groupby('customer_id')['is_fraud'].transform('mean').fillna(0)
         df['customer_transaction_count'] = df.groupby('customer_id').cumcount() + 1
         df['customer_avg_amount'] = df.groupby('customer_id')['amount'].transform('mean').fillna(0)
         
-        df['customer_is_high_risk'] = (df['customer_fraud_rate'] > 0.05).astype(int)
         df['customer_velocity'] = np.log1p(df['customer_transaction_count'])
         df['customer_age_years'] = df.get('customer_age', 30) / 10.0
         
-        features.extend(['customer_fraud_rate', 'customer_transaction_count', 'customer_avg_amount', 
-                        'customer_is_high_risk', 'customer_velocity', 'customer_age_years'])
+        features.extend(['customer_transaction_count', 'customer_avg_amount',
+                         'customer_velocity', 'customer_age_years'])
         self.feature_names.extend(features)
         return df
     

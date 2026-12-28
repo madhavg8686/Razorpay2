@@ -1,5 +1,7 @@
 # Fraud Detection System - Web Dashboard
 
+> **Note:** the scores and outputs in this file are made-up examples of the format, not measured results. See [README.md](README.md#results) for real results.
+
 A beautiful, modern web interface for the AI Risk Manager fraud detection system with real-time predictions and comprehensive analytics.
 
 ## 🎨 Features
